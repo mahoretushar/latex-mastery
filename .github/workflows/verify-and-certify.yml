@@ -1,0 +1,93 @@
+name: Verify Assignments and Issue Certificate
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install --quiet Pillow
+
+      - name: Compile all assignments
+        id: compile
+        continue-on-error: true
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: |
+            assignments/01-document-basics/solution.tex
+            assignments/02-text-formatting-and-lists/solution.tex
+            assignments/03-tables/solution.tex
+            assignments/04-figures-and-graphics/solution.tex
+            assignments/05-math-and-equations/solution.tex
+            assignments/06-references-and-citations/solution.tex
+            assignments/07-capstone-report/solution.tex
+          continue_on_error: true
+          work_in_root_file_dir: true
+
+      - name: Run structural checks on each assignment
+        id: structural
+        continue-on-error: true
+        run: python3 scripts/check_assignments.py
+
+      - name: Read check summary
+        id: summary
+        run: |
+          python3 - <<'PY'
+          import json, os
+          data = json.load(open("scripts/.last_check_result.json"))
+          gh_out = os.environ["GITHUB_OUTPUT"]
+          with open(gh_out, "a") as f:
+              f.write(f"completed={data['completed_count']}\n")
+              f.write(f"total={data['total_count']}\n")
+              f.write(f"all_passed={'true' if data['all_passed'] else 'false'}\n")
+          PY
+
+      - name: Generate progress badge
+        run: python3 scripts/generate_badge.py --completed "${{ steps.summary.outputs.completed }}" --total "${{ steps.summary.outputs.total }}"
+
+      - name: Generate certificate (only when every assignment has passed)
+        if: steps.summary.outputs.all_passed == 'true'
+        run: python3 scripts/generate_certificate.py --commit "${GITHUB_SHA:0:7}"
+
+      - name: Update README badge line
+        run: |
+          python3 scripts/update_readme_badge.py "${{ steps.summary.outputs.completed }}" "${{ steps.summary.outputs.total }}"
+
+      - name: Commit generated certificate and badge
+        uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: "🤖 Auto-update progress badge/certificate (${{ steps.summary.outputs.completed }}/${{ steps.summary.outputs.total }} modules)"
+          file_pattern: "certificate/* badge/* README.md"
+          commit_user_name: "latex-mastery-bot"
+          commit_user_email: "actions@github.com"
+
+      - name: Upload PDFs as workflow artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiled-assignments
+          path: assignments/**/*.pdf
+          if-no-files-found: ignore
+
+      - name: Fail the run if any assignment did not pass (visible red ❌ in Actions tab)
+        if: steps.summary.outputs.all_passed != 'true'
+        run: |
+          echo "::warning::${{ steps.summary.outputs.completed }}/${{ steps.summary.outputs.total }} assignments passed so far. See the 'Run structural checks' step above for exactly what's missing in each one."
+          exit 1
