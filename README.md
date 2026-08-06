@@ -8,7 +8,7 @@ Modules 1–7 build core LaTeX skills from first principles. Modules 8–12 appl
 
 ![LaTeX Mastery progress](badge/status.svg)
 
-**Progress: 0 / 12 modules verified.** Keep going — your certificate and shareable badge are generated automatically the moment every assignment passes.
+**Progress: 1 / 12 modules verified.** Keep going — your certificate and shareable badge are generated automatically the moment every assignment passes.
 
 <!-- BADGE:END -->
 
