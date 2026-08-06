@@ -1,0 +1,283 @@
+%=============================================================================
+%  ICEM SEMINAR REPORT TEMPLATE
+%
+%  WHO THIS IS FOR: any student writing up a seminar report on a technical
+%  topic (as distinct from a hands-on project report -- a seminar report is
+%  about a topic you STUDIED and PRESENTED, not something you BUILT).
+%
+%  This file uses the standard "report" document class, which gives you
+%  \chapter{} in addition to \section{}/\subsection{} -- exactly what a
+%  multi-chapter report needs and a plain article-class file doesn't.
+%
+%  HOW TO USE THIS FILE:
+%    1. Edit the "EDIT THESE FOR YOUR SEMINAR" block below.
+%    2. Each chapter already has a short comment explaining WHAT it should
+%       contain and WHY examiners look for it -- read those before you
+%       delete them, then write your content in their place.
+%    3. Compile with pdfLaTeX (Overleaf default compiler, no extra setup).
+%
+%  Prepared for the ICEM LaTeX Workshop by Prof. Tushar Mahore.
+%=============================================================================
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[left=1.5in, right=1in, top=1in, bottom=1in]{geometry}
+\usepackage{mathptmx}                 % Times-New-Roman-like font, no font upload needed
+\usepackage{graphicx}
+\graphicspath{{images/}}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}      % clickable Table of Contents
+\usepackage{enumitem}
+
+\onehalfspacing                        % 1.5 line spacing -- standard for formal reports
+
+% Chapter headings: "CHAPTER 1" on one line, title below -- the usual
+% SPPU/ICEM report look, plainer than the default "report" class style.
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\centering}{\Large CHAPTER \thechapter}{6pt}{\Large}
+\titlespacing*{\chapter}{0pt}{0pt}{28pt}
+
+%=============================================================================
+%  EDIT THESE FOR YOUR SEMINAR
+%=============================================================================
+\newcommand{\SeminarTitle}{Title of Your Seminar Topic}
+\newcommand{\StudentName}{Student Full Name}
+\newcommand{\StudentRoll}{Roll No.}
+\newcommand{\StudentPRN}{PRN No.}
+\newcommand{\StudentClass}{Class / Division}
+\newcommand{\AcademicYear}{2026--27}
+\newcommand{\GuideName}{Seminar Guide Name}
+\newcommand{\HODName}{Dr. Manjusha Tatiya}
+
+\newcommand{\CollegeName}{Indira College of Engineering and Management, Pune}
+\newcommand{\DeptName}{Department of Artificial Intelligence \& Data Science}
+\newcommand{\BranchName}{Artificial Intelligence \& Data Science}
+\newcommand{\CollegeAffiliation}{An Autonomous Institute of Savitribai Phule Pune University}
+
+\begin{document}
+
+%=============================================================================
+%  1. TITLE PAGE
+%     WHY IT MATTERS: it is the formal cover of the report -- examiners and
+%     the department office use it to identify the topic, author, guide,
+%     and year at a glance, and it is what gets bound/printed as page one.
+%=============================================================================
+\begin{titlepage}
+\begin{center}
+    \includegraphics[width=3cm]{icem_logo.png}\\[6pt]
+    {\large \textbf{Shree Chanakya Education Society's}}\\[2pt]
+    {\Large \textbf{\CollegeName}}\\[2pt]
+    {\small \CollegeAffiliation}\\[20pt]
+
+    \rule{0.9\linewidth}{1pt}\\[10pt]
+    {\Huge \textbf{\SeminarTitle}}\\[10pt]
+    \rule{0.9\linewidth}{1pt}\\[30pt]
+
+    {\large A Seminar Report Submitted in Partial Fulfilment of the}\\
+    {\large Requirements for the Degree of}\\[6pt]
+    {\large \textbf{Bachelor of Technology}}\\
+    {\large in \BranchName}\\[40pt]
+
+    {\large \textbf{Submitted by}}\\[4pt]
+    {\large \StudentName\ (\StudentRoll)}\\[30pt]
+
+    {\large \textbf{Under the Guidance of}}\\[4pt]
+    {\large \GuideName}\\[40pt]
+
+    \vfill
+    {\large \DeptName}\\
+    {\large \CollegeName}\\
+    {\large Academic Year: \AcademicYear}
+\end{center}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+%=============================================================================
+%  2. CERTIFICATE
+%     WHY IT MATTERS: this is the formal, signed statement that the guide
+%     and department accept the report as the student's genuine work on the
+%     stated topic -- required for internal marks/NBA evidence, not optional.
+%=============================================================================
+\chapter*{Certificate}
+\begin{center}
+    \includegraphics[width=2.4cm]{icem_logo.png}\\[4pt]
+    {\large \textbf{\CollegeName}}\\[2pt]
+    {\small \CollegeAffiliation}\\[10pt]
+    \rule{\linewidth}{0.8pt}
+\end{center}
+
+\vspace{16pt}
+\noindent
+This is to certify that \textbf{\StudentName}, Roll No.\ \textbf{\StudentRoll},
+PRN No.\ \textbf{\StudentPRN}, of Class \textbf{\StudentClass}, \DeptName, has
+successfully prepared and presented a seminar report titled
+
+\begin{center}
+\textbf{``\SeminarTitle''}
+\end{center}
+
+\noindent during the academic year \textbf{\AcademicYear}, in partial
+fulfilment of the requirements for the degree of Bachelor of Technology, as
+prescribed by Savitribai Phule Pune University.
+
+\vspace{60pt}
+\begin{center}
+\begin{tabular}{p{5cm} p{5cm}}
+\hrulefill & \hrulefill \\
+\GuideName & \HODName \\
+Seminar Guide & Head of Department \\
+\end{tabular}
+\end{center}
+
+%=============================================================================
+%  3. ACKNOWLEDGEMENT
+%     WHY IT MATTERS: a short, genuine note of thanks to the guide/department
+%     -- brief and personal, not padded; examiners skim this, they don't
+%     grade it, so one short paragraph is enough.
+%=============================================================================
+\chapter*{Acknowledgement}
+Write one short paragraph thanking your seminar guide, the Head of
+Department, and anyone else who genuinely helped you -- keep it brief and
+specific (mention what they helped with), not generic filler text.
+
+\vspace{40pt}
+\noindent \StudentName
+
+%=============================================================================
+%  4. ABSTRACT
+%     WHY IT MATTERS: THE single most-read section after the title. In
+%     under 200 words it must answer: what is the topic, why does it matter,
+%     and what are the 2-3 key takeaways -- someone should be able to read
+%     only this and know whether to read the rest.
+%=============================================================================
+\chapter*{Abstract}
+Write a single paragraph (150-200 words) that stands completely on its own:
+state the topic and why it is relevant, summarise the core idea/technology
+being surveyed, and end with the main conclusion or takeaway. Do not
+introduce anything here that isn't explained later in the report.
+
+%=============================================================================
+%  5. TABLE OF CONTENTS / LIST OF FIGURES / LIST OF TABLES
+%     WHY IT MATTERS: lets an examiner jump straight to a chapter during a
+%     viva instead of flipping pages -- \tableofcontents etc. build these
+%     AUTOMATICALLY from your \chapter/\section/\caption commands, so you
+%     never edit this by hand.
+%=============================================================================
+\tableofcontents
+\listoffigures
+\listoftables
+
+\cleardoublepage
+\pagenumbering{arabic}
+
+%=============================================================================
+%  6. CHAPTER 1 -- INTRODUCTION
+%     WHY IT MATTERS: sets the context an examiner needs before the technical
+%     chapters make sense. Should answer: what problem/area does this topic
+%     belong to, why is it worth a seminar, and what will the reader learn
+%     chapter by chapter (a one-paragraph "roadmap" at the end helps a lot).
+%=============================================================================
+\chapter{Introduction}
+\section{Background}
+Explain the broader context/problem area your topic sits in.
+
+\section{Motivation}
+Explain why this specific topic is worth studying right now.
+
+\section{Objectives}
+\begin{itemize}[leftmargin=1cm]
+    \item State each objective as one short, checkable sentence.
+\end{itemize}
+
+\section{Report Organisation}
+One short paragraph: "Chapter 2 covers ..., Chapter 3 covers ..., and
+Chapter 4 concludes with ...".
+
+%=============================================================================
+%  7. CHAPTER 2 -- LITERATURE REVIEW / EXISTING WORK
+%     WHY IT MATTERS: shows the examiner you actually read around the topic
+%     instead of summarising a single website. Cite at least 4-6 real
+%     sources (papers, standard textbooks, official documentation) and say,
+%     for each, what it covers and where it falls short -- that gap is what
+%     motivates the rest of your report.
+%=============================================================================
+\chapter{Literature Review}
+Summarise 4-6 existing sources (cite them with \verb|\cite{}|, see the
+References chapter at the end), and for each one briefly say what it
+contributes and what it does not cover.
+
+%=============================================================================
+%  8. CHAPTER 3 -- TECHNICAL DETAILS / METHODOLOGY
+%     WHY IT MATTERS: this is the heart of the report -- the actual
+%     technology, architecture, algorithm, or method being surveyed,
+%     explained in enough depth that a classmate could understand it without
+%     reading your sources. Diagrams belong here (see \ref{fig:example}).
+%=============================================================================
+\chapter{Technical Details}
+\section{Overview}
+Explain the core technology/method/architecture at a level of detail
+appropriate for a seminar (not just one paragraph, but not a full textbook
+chapter either).
+
+\begin{figure}[htbp]
+    \centering
+    % \includegraphics[width=0.7\linewidth]{images/architecture.png}
+    \caption{Replace this with a real diagram and caption.}
+    \label{fig:example}
+\end{figure}
+
+\section{Working Principle}
+Go one level deeper: how does it actually work, step by step?
+
+%=============================================================================
+%  9. CHAPTER 4 -- APPLICATIONS, ADVANTAGES, AND LIMITATIONS
+%     WHY IT MATTERS: shows critical thinking, not just description --
+%     examiners specifically probe "what are the limitations?" in viva, so
+%     answering it in the report first heads off a lot of follow-up
+%     questions.
+%=============================================================================
+\chapter{Applications, Advantages, and Limitations}
+\section{Applications}
+List 3-5 real, specific applications (name actual products/systems where
+possible, not just "it can be used in many fields").
+
+\section{Advantages}
+\begin{itemize}[leftmargin=1cm]
+    \item List genuine advantages, each with a one-line justification.
+\end{itemize}
+
+\section{Limitations}
+\begin{itemize}[leftmargin=1cm]
+    \item List genuine limitations -- this section is what most
+          distinguishes a thoughtful report from a promotional summary.
+\end{itemize}
+
+%=============================================================================
+%  10. CHAPTER 5 -- CONCLUSION AND FUTURE SCOPE
+%      WHY IT MATTERS: the last thing the examiner reads before flipping to
+%      References -- it should mirror the Abstract's key point, not
+%      introduce anything new, and end with where the field/topic is headed.
+%=============================================================================
+\chapter{Conclusion and Future Scope}
+\section{Conclusion}
+Restate, in your own words, the main takeaway from the report (should
+closely echo your Abstract).
+
+\section{Future Scope}
+One short paragraph on where this topic/technology is headed next.
+
+%=============================================================================
+%  11. REFERENCES
+%      WHY IT MATTERS: every claim/diagram/statistic you didn't originate
+%      needs a traceable source -- this is also where plagiarism checks
+%      focus first, so an incomplete or fake reference list is a serious
+%      red flag, not a formality.
+%=============================================================================
+\begin{thebibliography}{99}
+\bibitem{ref1} Author(s), \textit{Title of Paper/Book}, Publisher/Journal, Year.
+\bibitem{ref2} Author(s), \textit{Title of Paper/Book}, Publisher/Journal, Year.
+\bibitem{ref3} Official documentation or standard name, URL, accessed Month Year.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,332 @@
+%=============================================================================
+%  ICEM MINI / BE PROJECT REPORT TEMPLATE
+%
+%  WHO THIS IS FOR: a project (mini-project, BE/final-year project, or
+%  capstone) where you actually DESIGNED and BUILT something -- as distinct
+%  from the Seminar Report template, which is for a topic you studied and
+%  presented. A project report needs extra chapters a seminar report
+%  doesn't: System Design, Implementation, and Testing.
+%
+%  HOW TO USE THIS FILE: same pattern as the Seminar Report template --
+%  edit the block below, then read each chapter's WHY comment before
+%  replacing its placeholder text.
+%
+%  Prepared for the ICEM LaTeX Workshop by Prof. Tushar Mahore.
+%=============================================================================
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[left=1.5in, right=1in, top=1in, bottom=1in]{geometry}
+\usepackage{mathptmx}
+\usepackage{graphicx}
+\graphicspath{{images/}}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{longtable}
+
+\onehalfspacing
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\centering}{\Large CHAPTER \thechapter}{6pt}{\Large}
+\titlespacing*{\chapter}{0pt}{0pt}{28pt}
+
+\lstdefinestyle{icemcode}{
+  backgroundcolor=\color{black!4}, basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue!60!black}\bfseries, commentstyle=\color{black!45}\itshape,
+  stringstyle=\color{orange!70!black}, numbers=left, numberstyle=\tiny\color{black!50},
+  numbersep=8pt, frame=single, rulecolor=\color{black!35}, breaklines=true,
+  showstringspaces=false, tabsize=4, captionpos=b,
+}
+\lstset{style=icemcode, language=Python}
+
+%=============================================================================
+%  EDIT THESE FOR YOUR PROJECT
+%=============================================================================
+\newcommand{\ProjectTitle}{Title of Your Project}
+\newcommand{\StudentA}{Student Name 1 (Roll No.)}
+\newcommand{\StudentB}{Student Name 2 (Roll No.)}
+\newcommand{\StudentC}{Student Name 3 (Roll No.)}
+\newcommand{\StudentD}{Student Name 4 (Roll No.)}
+\newcommand{\AcademicYear}{2026--27}
+\newcommand{\GuideName}{Project Guide Name}
+\newcommand{\HODName}{Dr. Manjusha Tatiya}
+
+\newcommand{\CollegeName}{Indira College of Engineering and Management, Pune}
+\newcommand{\BranchName}{Artificial Intelligence \& Data Science}
+\newcommand{\CollegeAffiliation}{An Autonomous Institute of Savitribai Phule Pune University}
+
+\begin{document}
+
+%=============================================================================
+%  1. TITLE PAGE
+%=============================================================================
+\begin{titlepage}
+\begin{center}
+    \includegraphics[width=3cm]{icem_logo.png}\\[6pt]
+    {\large \textbf{Shree Chanakya Education Society's}}\\[2pt]
+    {\Large \textbf{\CollegeName}}\\[2pt]
+    {\small \CollegeAffiliation}\\[20pt]
+
+    \rule{0.9\linewidth}{1pt}\\[10pt]
+    {\Huge \textbf{\ProjectTitle}}\\[10pt]
+    \rule{0.9\linewidth}{1pt}\\[30pt]
+
+    {\large A Project Report Submitted in Partial Fulfilment of the}\\
+    {\large Requirements for the Degree of}\\[6pt]
+    {\large \textbf{Bachelor of Technology}}\\
+    {\large in \BranchName}\\[40pt]
+
+    {\large \textbf{Submitted by}}\\[6pt]
+    {\large \StudentA \\ \StudentB \\ \StudentC \\ \StudentD}\\[30pt]
+
+    {\large \textbf{Under the Guidance of}}\\[4pt]
+    {\large \GuideName}\\[40pt]
+
+    \vfill
+    {\large \BranchName}\\
+    {\large \CollegeName}\\
+    {\large Academic Year: \AcademicYear}
+\end{center}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+%=============================================================================
+%  2. CERTIFICATE
+%=============================================================================
+\chapter*{Certificate}
+\begin{center}
+    \includegraphics[width=2.4cm]{icem_logo.png}\\[4pt]
+    {\large \textbf{\CollegeName}}\\[2pt]
+    {\small \CollegeAffiliation}\\[10pt]
+    \rule{\linewidth}{0.8pt}
+\end{center}
+
+\vspace{14pt}
+\noindent
+This is to certify that \textbf{\StudentA}, \textbf{\StudentB},
+\textbf{\StudentC}, and \textbf{\StudentD} have successfully completed the
+project work titled
+
+\begin{center}
+\textbf{``\ProjectTitle''}
+\end{center}
+
+\noindent during the academic year \textbf{\AcademicYear}, in partial
+fulfilment of the requirements for the degree of Bachelor of Technology in
+\BranchName, as prescribed by Savitribai Phule Pune University.
+
+\vspace{50pt}
+\begin{center}
+\begin{tabular}{p{5cm} p{5cm}}
+\hrulefill & \hrulefill \\
+\GuideName & \HODName \\
+Project Guide & Head of Department \\
+\end{tabular}
+\end{center}
+
+\vspace{40pt}
+\begin{center}
+\hrulefill \\
+External Examiner
+\end{center}
+
+%=============================================================================
+%  3. DECLARATION
+%     WHY IT MATTERS: an academic-integrity statement, signed by every
+%     student, that the work is original and properly cited -- required by
+%     most institutes before a project report can even be evaluated, and
+%     the first thing checked if plagiarism is ever suspected later.
+%=============================================================================
+\chapter*{Declaration}
+We declare that this written submission represents our ideas in our own
+words, and where others' ideas or words have been included, we have
+adequately cited and referenced the original sources. We also declare that
+we have adhered to all principles of academic honesty and integrity, and
+have not misrepresented, fabricated, or falsified any idea/data/fact/source
+in our submission.
+
+\vspace{40pt}
+\noindent
+\StudentA \\
+\StudentB \\
+\StudentC \\
+\StudentD
+
+\vspace{20pt}
+\noindent Date: \underline{\hspace{3cm}}
+
+%=============================================================================
+%  4. ACKNOWLEDGEMENT
+%=============================================================================
+\chapter*{Acknowledgement}
+Thank your project guide, HOD, and lab staff by name for specific help --
+keep it brief and genuine.
+
+\vspace{30pt}
+\noindent \StudentA, \StudentB, \StudentC, \StudentD
+
+%=============================================================================
+%  5. ABSTRACT
+%     WHY IT MATTERS: unlike a seminar abstract (which summarises a topic),
+%     a project abstract must state the PROBLEM you solved, HOW you solved
+%     it (the approach/technology), and the RESULT -- in that order, in
+%     under 250 words.
+%=============================================================================
+\chapter*{Abstract}
+State the problem, your approach/technology, and the key result in one
+self-contained paragraph (200-250 words).
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\cleardoublepage
+\pagenumbering{arabic}
+
+%=============================================================================
+%  6. CHAPTER 1 -- INTRODUCTION
+%=============================================================================
+\chapter{Introduction}
+\section{Problem Statement}
+State, in 2-3 sentences, exactly what problem this project solves.
+
+\section{Motivation}
+Why does this problem matter, and why now?
+
+\section{Objectives}
+\begin{itemize}[leftmargin=1cm]
+    \item State each objective as one short, checkable sentence.
+\end{itemize}
+
+\section{Scope}
+What the project explicitly does and does NOT cover -- this heads off
+"why didn't you also do X" questions during evaluation.
+
+%=============================================================================
+%  7. CHAPTER 2 -- LITERATURE SURVEY
+%     WHY IT MATTERS: shows existing solutions were studied before building
+%     yet another one -- end this chapter with a short "gap" paragraph that
+%     directly motivates your own approach.
+%=============================================================================
+\chapter{Literature Survey}
+Summarise 4-6 existing systems/papers/products that address a similar
+problem, and end with what gap your project fills that they don't.
+
+%=============================================================================
+%  8. CHAPTER 3 -- SYSTEM ANALYSIS AND REQUIREMENTS
+%     WHY IT MATTERS: separates WHAT the system must do (requirements) from
+%     HOW it does it (covered in the next chapter) -- evaluators check that
+%     every requirement listed here is actually addressed later.
+%=============================================================================
+\chapter{System Analysis and Requirements}
+\section{Functional Requirements}
+\begin{itemize}[leftmargin=1cm]
+    \item List what the system must DO, as testable statements.
+\end{itemize}
+
+\section{Non-Functional Requirements}
+\begin{itemize}[leftmargin=1cm]
+    \item Performance, security, usability, scalability -- as applicable.
+\end{itemize}
+
+\section{Hardware and Software Requirements}
+\begin{itemize}[leftmargin=1cm]
+    \item List the actual stack (languages, frameworks, OS, hardware if relevant).
+\end{itemize}
+
+%=============================================================================
+%  9. CHAPTER 4 -- SYSTEM DESIGN
+%     WHY IT MATTERS: the architecture/design diagrams here are usually the
+%     single most-examined part of a project viva -- an evaluator should be
+%     able to trace every design decision back to a requirement in Chapter 3.
+%=============================================================================
+\chapter{System Design}
+\section{System Architecture}
+\begin{figure}[htbp]
+    \centering
+    % \includegraphics[width=0.8\linewidth]{images/architecture.png}
+    \caption{System architecture diagram -- replace with your own.}
+    \label{fig:architecture}
+\end{figure}
+
+\section{Data Flow / ER Diagram}
+\begin{figure}[htbp]
+    \centering
+    % \includegraphics[width=0.8\linewidth]{images/er-diagram.png}
+    \caption{Data flow or ER diagram -- replace with your own.}
+    \label{fig:erdiagram}
+\end{figure}
+
+%=============================================================================
+%  10. CHAPTER 5 -- IMPLEMENTATION
+%      WHY IT MATTERS: not a full source-code dump -- pick 2-3 genuinely
+%      non-trivial pieces (a core algorithm, a tricky integration) and
+%      explain the "why," with the full code left to an Appendix if needed.
+%=============================================================================
+\chapter{Implementation}
+\section{Key Modules}
+Briefly describe each major module/component of the system.
+
+\section{Core Algorithm / Logic}
+\begin{lstlisting}[language=Python, caption={Replace with your own key snippet, not the entire codebase.}]
+def core_function(data):
+    """Explain WHY this piece is here, not just what it does."""
+    return process(data)
+\end{lstlisting}
+
+%=============================================================================
+%  11. CHAPTER 6 -- TESTING
+%      WHY IT MATTERS: a project without evidence of testing reads as
+%      unfinished -- a simple test-case table with actual pass/fail results
+%      is worth more here than a paragraph claiming "the system was tested
+%      thoroughly."
+%=============================================================================
+\chapter{Testing}
+\section{Test Cases}
+\begin{longtable}{|p{1.2cm}|p{4cm}|p{4cm}|p{2cm}|}
+\hline
+\textbf{TC No.} & \textbf{Input} & \textbf{Expected Output} & \textbf{Result} \\
+\hline
+TC01 & & & Pass \\
+\hline
+TC02 & & & Pass \\
+\hline
+\end{longtable}
+
+%=============================================================================
+%  12. CHAPTER 7 -- RESULTS AND DISCUSSION
+%      WHY IT MATTERS: shows the system actually working -- screenshots
+%      here should map directly back to the objectives from Chapter 1.
+%=============================================================================
+\chapter{Results and Discussion}
+\begin{figure}[htbp]
+    \centering
+    % \includegraphics[width=0.8\linewidth]{images/result-screenshot.png}
+    \caption{Replace with a real output screenshot.}
+    \label{fig:result}
+\end{figure}
+Discuss what the results show, and be honest about any limitations observed.
+
+%=============================================================================
+%  13. CHAPTER 8 -- CONCLUSION AND FUTURE SCOPE
+%=============================================================================
+\chapter{Conclusion and Future Scope}
+\section{Conclusion}
+Restate whether the objectives from Chapter 1 were met, in your own words.
+
+\section{Future Scope}
+What would you build next, given more time?
+
+%=============================================================================
+%  14. REFERENCES
+%=============================================================================
+\begin{thebibliography}{99}
+\bibitem{ref1} Author(s), \textit{Title of Paper/Book}, Publisher/Journal, Year.
+\bibitem{ref2} Official documentation or standard name, URL, accessed Month Year.
+\end{thebibliography}
+
+\end{document}

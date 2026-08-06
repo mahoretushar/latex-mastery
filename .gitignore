@@ -4,6 +4,8 @@ assignments/**/*.aux
 assignments/**/*.log
 assignments/**/*.out
 assignments/**/*.toc
+assignments/**/*.lof
+assignments/**/*.lot
 assignments/**/*.bbl
 assignments/**/*.bcf
 assignments/**/*.blg

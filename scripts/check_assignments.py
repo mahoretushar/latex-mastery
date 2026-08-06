@@ -22,8 +22,12 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ASSIGNMENTS_DIR = REPO_ROOT / "assignments"
 
-# Each rule is (human_label, regex). ALL regexes in a module's rule list
-# must find at least one match in the .tex source for that module to pass.
+# Each rule is (human_label, regex) or (human_label, regex, mode). Mode
+# defaults to "present" (the regex must find at least one match) but can be
+# "absent" (the regex must NOT match -- used by modules 08-12, where the
+# starter file is already a complete, compiling template rather than a
+# blank scaffold, so "attempted" means the placeholder title/name lines
+# have been edited away, not that some new command was added).
 RULES = {
     "01-document-basics": [
         (r"\documentclass{...}", r"\\documentclass(\[[^\]]*\])?\{[^}]+\}"),
@@ -63,6 +67,43 @@ RULES = {
         (r"figure environment", r"\\begin\{figure\}"),
         (r"\cite{...}", r"\\cite\{[^}]+\}"),
     ],
+    # Modules 08-12 use the 9 ICEM document templates instead of a blank
+    # scaffold (they're already complete, compiling documents on their own).
+    # So "attempted" here means something different: the placeholder title/
+    # name at the top must have been replaced with real content, which is
+    # why these rule lists mix "present" checks (the required structural
+    # element from the template must still be there) with "absent" checks
+    # (the exact placeholder line must be GONE, 3-tuple with mode="absent").
+    "08-practical-record": [
+        (r"\SubjectName placeholder replaced", r"\\newcommand\{\\SubjectName\}\{Subject Name\}", "absent"),
+        (r"\StudentName placeholder replaced", r"\\newcommand\{\\StudentName\}\{Student Full Name\}", "absent"),
+        (r"at least one practical section (\section*{Practical No. ...})", r"\\section\*\{Practical No\."),
+        (r"syntax-highlighted program (lstlisting environment)", r"\\begin\{lstlisting\}"),
+        (r"an output box (outputbox environment)", r"\\begin\{outputbox\}"),
+    ],
+    "09-resume-cv": [
+        (r"\FullName placeholder replaced", r"\\newcommand\{\\FullName\}\{Student Full Name\}", "absent"),
+        (r"Education section present", r"\\section\*?\{Education\}"),
+        (r"at least one itemize list (e.g. project/experience bullets)", r"\\begin\{itemize\}"),
+    ],
+    "10-seminar-report": [
+        (r"\SeminarTitle placeholder replaced", r"\\newcommand\{\\SeminarTitle\}\{Title of Your Seminar Topic\}", "absent"),
+        (r"\tableofcontents", r"\\tableofcontents"),
+        (r"Introduction chapter present", r"\\chapter\{Introduction\}"),
+        (r"bibliography present", r"\\begin\{thebibliography\}"),
+    ],
+    "11-ieee-paper": [
+        (r"paper title placeholder replaced", r"\\title\{Title of Your Paper: Be Specific, Not Generic\}", "absent"),
+        (r"abstract environment", r"\\begin\{abstract\}"),
+        (r"IEEEkeywords environment", r"\\begin\{IEEEkeywords\}"),
+        (r"at least one \cite{...}", r"\\cite\{[^}]+\}"),
+    ],
+    "12-project-report": [
+        (r"\ProjectTitle placeholder replaced", r"\\newcommand\{\\ProjectTitle\}\{Title of Your Project\}", "absent"),
+        (r"Declaration chapter present", r"\\chapter\*\{Declaration\}"),
+        (r"Introduction chapter present", r"\\chapter\{Introduction\}"),
+        (r"an implementation code listing (lstlisting environment)", r"\\begin\{lstlisting\}"),
+    ],
 }
 
 # Placeholder text that ships in the blank scaffolds -- if this is still
@@ -93,10 +134,15 @@ def check_one(module_name: str) -> tuple[bool, list[str]]:
         return False, messages
 
     ok = True
-    for label, pattern in RULES[module_name]:
-        if not re.search(pattern, source, flags=re.DOTALL):
+    for rule in RULES[module_name]:
+        label, pattern, mode = (*rule, "present") if len(rule) == 2 else rule
+        found = re.search(pattern, source, flags=re.DOTALL) is not None
+        if mode == "present" and not found:
             ok = False
             messages.append(f"Missing required element: {label}")
+        elif mode == "absent" and found:
+            ok = False
+            messages.append(f"Still using the starter placeholder -- please edit: {label}")
 
     return ok, messages
 

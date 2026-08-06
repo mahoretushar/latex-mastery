@@ -139,7 +139,8 @@ def main():
     y += 110
 
     detail = ("covering document structure, formatting, tables, figures, mathematical typesetting, "
-              "and bibliography management, and has completed all 7 verified assignments on Overleaf and GitHub.")
+              "bibliography management, and real ICEM document templates, and has completed all 12 "
+              "verified assignments on Overleaf and GitHub.")
     f_detail = font("EBGaramond-Regular.ttf", 34)
     # wrap detail text manually across two lines centered
     words = detail.split()

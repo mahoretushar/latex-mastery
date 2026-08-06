@@ -1,0 +1,113 @@
+%=============================================================================
+%  RESUME TEMPLATE 4 -- TWO-COLUMN DENSE (Deedy-CV style)
+%
+%  STYLE: a wide left column (Education, Experience, Projects) and a
+%  narrower right column (Skills, Coursework, Links, Achievements), built
+%  with the `paracol` package so both columns flow and break across pages
+%  independently and correctly -- unlike plain minipages, which don't
+%  page-break at all. Popular for candidates with a lot to say who still
+%  want everything on one dense, scannable page.
+%
+%  Prepared for the ICEM LaTeX Workshop by Prof. Tushar Mahore.
+%=============================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=0.6in]{geometry}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{paracol}
+\usepackage[hidelinks]{hyperref}
+\pagenumbering{gobble}
+
+\definecolor{accent}{HTML}{153359}
+\setlist[itemize]{leftmargin=1em, itemsep=0pt, topsep=1pt}
+
+\titleformat{\section}{\normalsize\bfseries\color{accent}}{}{0em}{}[\vspace{-4pt}{\color{accent}\hrule height 1pt}\vspace{3pt}]
+\titlespacing{\section}{0pt}{8pt}{2pt}
+
+%=============================================================================
+%  EDIT THESE
+%=============================================================================
+\newcommand{\FullName}{Student Full Name}
+\newcommand{\Tagline}{Aspiring Data Scientist}
+\newcommand{\Phone}{+91 90000 00000}
+\newcommand{\Email}{student.name@example.com}
+\newcommand{\LinkedIn}{linkedin.com/in/username}
+\newcommand{\GitHub}{github.com/username}
+
+\begin{document}
+\begin{center}
+{\Huge \textbf{\FullName}} \quad {\Large \textcolor{accent}{\Tagline}}\\[4pt]
+{\small \Phone\ $|$ \Email\ $|$ \LinkedIn\ $|$ \GitHub}
+\end{center}
+\vspace{4pt}
+
+\columnratio{0.66}
+\begin{paracol}{2}
+
+\section*{Education}
+\textbf{Indira College of Engineering and Management, Pune} \hfill 2023--2027\\
+B.Tech in Artificial Intelligence \& Data Science -- CGPA: 0.00/10
+
+\section*{Experience}
+\textbf{Role / Internship Title}, Organisation \hfill \textit{Month Year -- Month Year}
+\begin{itemize}
+    \item Action verb + what you did + measurable outcome.
+    \item A second bullet, same pattern.
+\end{itemize}
+
+\section*{Projects}
+\textbf{Project Title} \hfill \textit{Month Year}
+\begin{itemize}
+    \item What it does and your specific contribution.
+    \item Tools/languages used, and a measurable result if you have one.
+\end{itemize}
+\textbf{Project Title} \hfill \textit{Month Year}
+\begin{itemize}
+    \item Repeat the same two-bullet pattern per project.
+\end{itemize}
+\textbf{Project Title} \hfill \textit{Month Year}
+\begin{itemize}
+    \item A dense layout has room for a third project -- use it if it's
+          genuinely worth including, not just to fill space.
+\end{itemize}
+
+\switchcolumn
+
+\section*{Skills}
+\textbf{Languages}\\
+Python, Java, C, SQL
+
+\textbf{Frameworks}\\
+e.g.\ NumPy, pandas, scikit-learn
+
+\textbf{Tools}\\
+Git, Docker, VS Code, Overleaf
+
+\section*{Coursework}
+\begin{itemize}
+    \item Data Structures \& Algorithms
+    \item Database Management Systems
+    \item Operating Systems
+    \item Computer Networks
+    \item Artificial Intelligence
+\end{itemize}
+
+\section*{Certifications}
+\begin{itemize}
+    \item Certification Name (Year)
+    \item Certification Name (Year)
+\end{itemize}
+
+\section*{Achievements}
+\begin{itemize}
+    \item Hackathon / rank / scholarship.
+    \item Publication, if any.
+\end{itemize}
+
+\section*{Languages Spoken}
+English $\cdot$ Hindi $\cdot$ Marathi
+
+\end{paracol}
+\end{document}

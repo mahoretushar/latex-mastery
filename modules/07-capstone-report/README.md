@@ -2,7 +2,7 @@
 
 **Goal:** combine everything from Modules 1–6 into one real, complete document — this is the assignment that turns "I did some LaTeX exercises" into "I have a genuine document I can point to."
 
-This is the last required module. Complete it and your certificate and badge are generated automatically.
+This is the capstone of the general LaTeX-skills track (Modules 0–7). Five more modules follow it, built around real ICEM document templates (a lab/practical record, a resume, a seminar report, an IEEE paper, and a full project report) — your certificate and badge are generated once **all 12 modules** pass, not just this one.
 
 ## 1. What you're building
 
@@ -115,14 +115,6 @@ Open [`assignments/07-capstone-report/solution.tex`](../../assignments/07-capsto
 
 ---
 
-## You're done — what happens next
+You've now covered every core LaTeX skill: structure, formatting, tables, figures, math, and citations, applied together in one real document. The next five modules put those same skills to work on ICEM's actual document templates — starting with the one most of you will use first, for lab/practical submissions.
 
-Once this assignment passes, the GitHub Actions workflow will, on that same run:
-
-1. Generate your **Certificate of Completion** as both `certificate/certificate.png` and `certificate/certificate.pdf`, with your name (from `student.json`), completion date, and a verification ID.
-2. Generate a shareable **completion badge** at `badge/completion_badge.png` — sized and designed to be uploaded directly as a LinkedIn "Licenses & Certifications" image.
-3. Update your README's progress badge to show the course as complete.
-
-All three are committed straight into your repository automatically — refresh your GitHub repo page after the workflow finishes and they'll be there. See [Verifying a certificate](../../README.md#verifying-a-certificate) in the main README for how anyone can confirm it's genuine.
-
-Congratulations — you've built a working academic document pipeline from scratch, and you have a public repository to show for it.
+**Next:** [Module 8 — Practical / Lab Record Template](../08-practical-record/README.md)

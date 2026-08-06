@@ -1,0 +1,90 @@
+%=============================================================================
+%  RESUME TEMPLATE 5 -- ACADEMIC / RESEARCH CV
+%
+%  STYLE: single column, sober, publication- and research-focused --
+%  appropriate for students applying to MS/PhD programmes, research
+%  internships, or REU-style summer research positions, where reviewers
+%  specifically look for Research Experience, Publications, and Academic
+%  Achievements sections that a standard industry resume doesn't have.
+%  Unlike an industry resume (usually capped at one page), an academic CV
+%  is allowed to run longer.
+%
+%  Prepared for the ICEM LaTeX Workshop by Prof. Tushar Mahore.
+%=============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathptmx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=1.2em, itemsep=1pt, topsep=2pt}
+
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\vspace{-4pt}\hrule\vspace{4pt}]
+\titlespacing{\section}{0pt}{12pt}{4pt}
+
+%=============================================================================
+%  EDIT THESE
+%=============================================================================
+\newcommand{\FullName}{Student Full Name}
+\newcommand{\Phone}{+91 90000 00000}
+\newcommand{\Email}{student.name@example.com}
+\newcommand{\ORCID}{0000-0000-0000-0000}
+\newcommand{\GoogleScholar}{scholar.google.com/citations?user=xxxx}
+\newcommand{\Location}{Pune, India}
+
+\begin{document}
+\begin{center}
+    {\LARGE \textbf{\FullName}}\\[6pt]
+    \Phone\ $|$ \Email\ $|$ ORCID: \ORCID\ $|$ \Location
+\end{center}
+
+\section*{Research Interests}
+List 3--5 keywords/areas (e.g.\ Natural Language Processing, Retrieval-Augmented
+Generation, Applied Machine Learning) -- this is the first thing a
+supervisor/reviewer reads, so make it specific, not generic.
+
+\section*{Education}
+\textbf{Indira College of Engineering and Management, Pune} \hfill 2023--2027\\
+B.Tech in Artificial Intelligence \& Data Science, CGPA: 0.00/10\\
+\textit{Relevant coursework:} list 4--6 courses most relevant to your target programme.
+
+\section*{Research Experience}
+\textbf{Project / Thesis Title}, Supervisor Name \hfill \textit{Month Year -- Month Year}
+\begin{itemize}
+    \item State the research question, your specific contribution, and the
+          outcome (a result, a working system, or a submitted paper).
+\end{itemize}
+
+\section*{Publications}
+\begin{enumerate}[leftmargin=1.4em]
+    \item Author(s), ``Paper Title,'' \textit{Conference/Journal Name}, Year.
+          \textit{(mark your own name in bold; list in reverse chronological order)}
+\end{enumerate}
+
+\section*{Technical Skills}
+\textbf{Languages:} Python, Java, SQL \quad
+\textbf{Tools/Frameworks:} e.g.\ PyTorch, scikit-learn, LaTeX, Git
+
+\section*{Academic Achievements}
+\begin{itemize}
+    \item Scholarships, rank/merit certificates, Dean's list, Olympiad results.
+\end{itemize}
+
+\section*{Conferences \& Workshops Attended}
+\begin{itemize}
+    \item Name of conference/workshop, organiser, month/year, and your role
+          (attendee, presenter, poster).
+\end{itemize}
+
+\section*{Teaching / Mentoring Experience}
+\begin{itemize}
+    \item Teaching assistantships, peer mentoring, or workshops you have
+          conducted -- relevant if you're applying for a role with a
+          teaching component (e.g.\ TA-ships in grad school).
+\end{itemize}
+
+\section*{References}
+Available upon request, or list 2 referees with name, designation, and email
+if the programme explicitly asks for them on the CV itself.
+
+\end{document}

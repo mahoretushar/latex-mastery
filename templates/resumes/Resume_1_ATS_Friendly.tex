@@ -1,0 +1,86 @@
+%=============================================================================
+%  RESUME TEMPLATE 1 -- ATS-FRIENDLY MINIMALIST
+%
+%  STYLE: single column, plain black text, thin rules, no tables/columns/
+%  colors/icons. This is deliberately the most "boring" looking template
+%  here -- and that is exactly the point. Many companies scan resumes with
+%  Applicant Tracking System (ATS) software before a human ever sees them;
+%  multi-column layouts, text-in-tables, and icons often get scrambled or
+%  silently dropped by that software. This style is the safest default for
+%  first jobs/internships and campus placements.
+%
+%  Prepared for the ICEM LaTeX Workshop by Prof. Tushar Mahore.
+%=============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{mathptmx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\pagenumbering{gobble}
+\setlist[itemize]{leftmargin=1em, itemsep=1pt, topsep=2pt}
+
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\vspace{-4pt}\hrule\vspace{4pt}]
+\titlespacing{\section}{0pt}{10pt}{4pt}
+
+%=============================================================================
+%  EDIT THESE
+%=============================================================================
+\newcommand{\FullName}{Student Full Name}
+\newcommand{\Phone}{+91 90000 00000}
+\newcommand{\Email}{student.name@example.com}
+\newcommand{\LinkedIn}{linkedin.com/in/username}
+\newcommand{\GitHub}{github.com/username}
+\newcommand{\Location}{Pune, India}
+
+\begin{document}
+\begin{center}
+    {\Huge \textbf{\FullName}}\\[4pt]
+    \Phone\ $|$ \href{mailto:test@example.com}{\Email} $|$ \LinkedIn\ $|$ \GitHub\ $|$ \Location
+\end{center}
+
+\section*{Education}
+\textbf{Indira College of Engineering and Management, Pune} \hfill 2023 -- 2027\\
+Bachelor of Technology in Artificial Intelligence \& Data Science \hfill CGPA: 0.00 / 10
+
+\section*{Technical Skills}
+\begin{itemize}
+    \item \textbf{Languages:} Python, Java, C, SQL
+    \item \textbf{Frameworks/Libraries:} (e.g.\ NumPy, pandas, scikit-learn, Spring Boot)
+    \item \textbf{Tools:} Git, Docker, VS Code, Overleaf
+    \item \textbf{Core Subjects:} Data Structures, DBMS, Operating Systems, Computer Networks
+\end{itemize}
+
+\section*{Projects}
+\textbf{Project Title} \hfill \textit{Month Year -- Month Year}
+\begin{itemize}
+    \item One line: what the project does and who it's for.
+    \item One line: a specific technical contribution you made, with a
+          measurable result if possible (e.g.\ ``reduced query time by 40\%'').
+    \item Tools used: list languages/frameworks.
+\end{itemize}
+
+\textbf{Project Title} \hfill \textit{Month Year -- Month Year}
+\begin{itemize}
+    \item Same three-bullet pattern as above -- repeat this block per project.
+\end{itemize}
+
+\section*{Experience}
+\textbf{Role / Internship Title}, Organisation Name \hfill \textit{Month Year -- Month Year}
+\begin{itemize}
+    \item Start each bullet with an action verb (Built, Designed, Automated,
+          Reduced, Led) and end with an outcome, not just a task.
+\end{itemize}
+
+\section*{Certifications}
+\begin{itemize}
+    \item Certification Name -- Issuing Platform/Organisation (Year)
+    \item Certification Name -- Issuing Platform/Organisation (Year)
+\end{itemize}
+
+\section*{Achievements}
+\begin{itemize}
+    \item Hackathon, competitive-programming rank, scholarship, or publication -- one line each.
+\end{itemize}
+
+\end{document}

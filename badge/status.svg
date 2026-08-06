@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="252" height="28">
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="28">
   <linearGradient id="s" x2="0" y2="100%">
     <stop offset="0" stop-color="#bbb" stop-opacity=".1"/>
     <stop offset="1" stop-opacity=".1"/>
   </linearGradient>
-  <rect rx="4" width="252" height="28" fill="#555"/>
-  <rect rx="4" x="100" width="152" height="28" fill="#9f9f9f"/>
-  <rect rx="4" width="252" height="28" fill="url(#s)"/>
+  <rect rx="4" width="264" height="28" fill="#555"/>
+  <rect rx="4" x="100" width="164" height="28" fill="#9f9f9f"/>
+  <rect rx="4" width="264" height="28" fill="url(#s)"/>
   <g fill="#fff" text-anchor="middle" font-family="DejaVu Sans,Verdana,Geneva,sans-serif" font-size="13">
     <text x="50.0" y="18.5">LaTeX Mastery</text>
-    <text x="176.0" y="18.5">0/7 modules</text>
+    <text x="182.0" y="18.5">0/12 modules</text>
   </g>
 </svg>

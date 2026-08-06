@@ -1,0 +1,172 @@
+%=============================================================================
+%  IEEE CONFERENCE PAPER TEMPLATE
+%
+%  WHO THIS IS FOR: students writing up a research/technical paper for a
+%  conference, journal, or capstone-project publication in the standard
+%  two-column IEEE format -- the format used by almost every engineering
+%  conference (IEEE Xplore, Springer LNCS-adjacent CS conferences, student
+%  paper competitions, SIH-style submissions, etc.).
+%
+%  This uses the official `IEEEtran` class, maintained by IEEE itself and
+%  bundled with every standard TeX distribution (including Overleaf) --
+%  you do not need to install or upload anything extra.
+%
+%  Prepared for the ICEM LaTeX Workshop by Prof. Tushar Mahore.
+%=============================================================================
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{graphicx}
+\graphicspath{{images/}}
+\usepackage{amsmath}
+\usepackage{algorithmic}
+\usepackage{textcomp}
+\usepackage{xcolor}
+
+\begin{document}
+
+\title{Title of Your Paper: Be Specific, Not Generic}
+
+% ---------------------------------------------------------------------------
+% AUTHOR BLOCK -- for more than one author, copy the \IEEEauthorblockN /
+% \IEEEauthorblockA pair below and place them side by side in \and.
+% ---------------------------------------------------------------------------
+\author{
+\IEEEauthorblockN{1\textsuperscript{st} Author Name}
+\IEEEauthorblockA{
+\textit{Dept. of Artificial Intelligence \& Data Science} \\
+\textit{Indira College of Engineering and Management}\\
+Pune, India \\
+author.email@example.com}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Author Name}
+\IEEEauthorblockA{
+\textit{Dept. of Artificial Intelligence \& Data Science} \\
+\textit{Indira College of Engineering and Management}\\
+Pune, India \\
+author2.email@example.com}
+}
+
+\maketitle
+
+%=============================================================================
+%  ABSTRACT + KEYWORDS
+%     WHY IT MATTERS: this is what appears in the conference proceedings
+%     index/search results -- it must stand completely alone (problem,
+%     method, result, in that order) in 150-250 words.
+%=============================================================================
+\begin{abstract}
+State the problem, your method/approach, and your key result in one
+self-contained paragraph (150-250 words). Do not cite references in the
+abstract.
+\end{abstract}
+
+\begin{IEEEkeywords}
+keyword one, keyword two, keyword three, keyword four
+\end{IEEEkeywords}
+
+%=============================================================================
+%  I. INTRODUCTION
+%     WHY IT MATTERS: must justify, by the end of the section, exactly what
+%     is novel about this paper compared to prior work -- reviewers reject
+%     papers here if the contribution isn't clearly stated.
+%=============================================================================
+\section{Introduction}
+Set up the problem and its importance, then state your specific
+contribution explicitly (e.g.\ ``In this paper, we propose ...''), and end
+with a one-sentence outline of the rest of the paper.
+
+%=============================================================================
+%  II. RELATED WORK
+%     WHY IT MATTERS: cite real, specific prior work with \cite{} (see the
+%     References section) -- a related-work section with no citations is an
+%     immediate reviewer red flag.
+%=============================================================================
+\section{Related Work}
+Summarise 5-8 closely related papers, grouped by approach, and end with the
+gap your work addresses \cite{sample1}.
+
+%=============================================================================
+%  III. PROPOSED METHODOLOGY
+%     WHY IT MATTERS: this is the technical core -- explain your method in
+%     enough detail that another researcher could reproduce it. Equations
+%     and a system-diagram figure both belong here.
+%=============================================================================
+\section{Proposed Methodology}
+\subsection{System Overview}
+\begin{figure}[htbp]
+    \centering
+    % \includegraphics[width=0.9\linewidth]{images/architecture.png}
+    \caption{System architecture -- replace with your own diagram.}
+    \label{fig:architecture}
+\end{figure}
+
+\subsection{Formulation}
+Example equation:
+\begin{equation}
+    y = f(x; \theta) + \epsilon
+    \label{eq:example}
+\end{equation}
+Reference it in text as Equation~\eqref{eq:example}.
+
+%=============================================================================
+%  IV. EXPERIMENTAL SETUP
+%=============================================================================
+\section{Experimental Setup}
+Describe the dataset, evaluation metrics, baseline methods compared
+against, and implementation details (language/framework/hardware) needed
+to reproduce your results.
+
+%=============================================================================
+%  V. RESULTS AND DISCUSSION
+%     WHY IT MATTERS: a results table AND a discussion paragraph are both
+%     expected -- numbers alone, with no interpretation, read as incomplete.
+%=============================================================================
+\section{Results and Discussion}
+\begin{table}[htbp]
+\caption{Comparison with Baseline Methods}
+\begin{center}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Method} & \textbf{Metric 1} & \textbf{Metric 2} \\
+\hline
+Baseline A & & \\
+\hline
+Baseline B & & \\
+\hline
+\textbf{Proposed} & & \\
+\hline
+\end{tabular}
+\label{tab:results}
+\end{center}
+\end{table}
+Discuss what Table~\ref{tab:results} shows, including any cases where your
+method does NOT outperform the baseline -- honest limitations strengthen a
+paper, they don't weaken it.
+
+%=============================================================================
+%  VI. CONCLUSION AND FUTURE WORK
+%=============================================================================
+\section{Conclusion and Future Work}
+Restate the contribution and result in 2-3 sentences, then state one
+concrete direction for future work.
+
+%=============================================================================
+%  ACKNOWLEDGMENT (optional -- delete if not applicable)
+%=============================================================================
+\section*{Acknowledgment}
+Funding sources, guide, or department, if applicable.
+
+%=============================================================================
+%  REFERENCES
+%     WHY IT MATTERS: IEEE numbered style, cited in the ORDER they first
+%     appear in the text (not alphabetically) -- \cite{} + \bibitem{} below
+%     keep the numbering automatic and consistent.
+%=============================================================================
+\begin{thebibliography}{00}
+\bibitem{sample1} Author(s), ``Title of paper,'' in \textit{Proc. Conference
+Name}, City, Country, Year, pp.\ xx--xx.
+\bibitem{sample2} Author(s), ``Title of paper,'' \textit{Journal Name},
+vol.\ x, no.\ x, pp.\ xx--xx, Year.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,121 @@
+%=============================================================================
+%  RESUME TEMPLATE 2 -- MODERN COLOURED SIDEBAR
+%
+%  STYLE: a narrow coloured sidebar (contact info, skills, languages) next
+%  to a wider main column (education, experience, projects) built with
+%  tcolorbox + minipage, no external image/photo required. Visually
+%  striking without needing a design tool -- good for design, product, or
+%  tech-forward roles where a resume is also a small "can this person build
+%  something that looks good" signal. Uses only Overleaf-default packages.
+%
+%  Prepared for the ICEM LaTeX Workshop by Prof. Tushar Mahore.
+%=============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0in]{geometry}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\pagenumbering{gobble}
+
+\definecolor{sidebar}{HTML}{153359}
+\definecolor{accent}{HTML}{D97706}
+
+\setlist[itemize]{leftmargin=1.1em, itemsep=1pt, topsep=2pt}
+
+%=============================================================================
+%  EDIT THESE
+%=============================================================================
+\newcommand{\FullName}{Student Full Name}
+\newcommand{\Tagline}{Aspiring Data Scientist}
+\newcommand{\Phone}{+91 90000 00000}
+\newcommand{\Email}{student.name@example.com}
+\newcommand{\LinkedIn}{linkedin.com/in/username}
+\newcommand{\GitHub}{github.com/username}
+\newcommand{\Location}{Pune, India}
+
+\begin{document}
+\begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north west, fill=sidebar, minimum width=6.2cm,
+          minimum height=\paperheight, inner sep=0pt]
+          at (current page.north west) {};
+\end{tikzpicture}
+
+\begin{minipage}[t]{5.6cm}
+\vspace{1cm}
+\hspace{0.5cm}\begin{minipage}{4.6cm}
+\color{white}
+{\Large \textbf{\FullName}}\\[2pt]
+{\small \Tagline}
+
+\vspace{18pt}
+{\large \textbf{\textcolor{accent}{Contact}}}\\[4pt]
+{\small
+\Phone \\
+\Email \\
+\LinkedIn \\
+\GitHub \\
+\Location
+}
+
+\vspace{18pt}
+{\large \textbf{\textcolor{accent}{Skills}}}\\[4pt]
+{\small
+Python $\cdot$ Java $\cdot$ SQL\\
+Git $\cdot$ Docker\\
+(edit to match your own)
+}
+
+\vspace{18pt}
+{\large \textbf{\textcolor{accent}{Languages}}}\\[4pt]
+{\small English $\cdot$ Hindi $\cdot$ Marathi}
+
+\vspace{18pt}
+{\large \textbf{\textcolor{accent}{Certifications}}}\\[4pt]
+{\small
+Certification Name (Year)\\
+Certification Name (Year)
+}
+\end{minipage}
+\end{minipage}%
+\hspace{0.5cm}%
+\begin{minipage}[t]{9.8cm}
+\vspace{1cm}
+
+{\large \textbf{\textcolor{sidebar}{Education}}}\\
+\textcolor{sidebar}{\hrule height 1.2pt}\vspace{6pt}
+\textbf{Indira College of Engineering and Management, Pune} \hfill 2023--2027\\
+B.Tech in Artificial Intelligence \& Data Science, CGPA: 0.00/10
+
+\vspace{16pt}
+{\large \textbf{\textcolor{sidebar}{Projects}}}\\
+\textcolor{sidebar}{\hrule height 1.2pt}\vspace{6pt}
+\textbf{Project Title} \hfill \textit{Month Year}
+\begin{itemize}
+    \item What the project does and the specific technical contribution you made.
+    \item Tools used: list languages/frameworks.
+\end{itemize}
+\textbf{Project Title} \hfill \textit{Month Year}
+\begin{itemize}
+    \item Repeat the same two-bullet pattern per project.
+\end{itemize}
+
+\vspace{16pt}
+{\large \textbf{\textcolor{sidebar}{Experience}}}\\
+\textcolor{sidebar}{\hrule height 1.2pt}\vspace{6pt}
+\textbf{Role / Internship Title}, Organisation \hfill \textit{Month Year -- Month Year}
+\begin{itemize}
+    \item Action verb + what you did + measurable outcome.
+\end{itemize}
+
+\vspace{16pt}
+{\large \textbf{\textcolor{sidebar}{Achievements}}}\\
+\textcolor{sidebar}{\hrule height 1.2pt}\vspace{6pt}
+\begin{itemize}
+    \item Hackathon / competitive programming / scholarship / publication.
+\end{itemize}
+\end{minipage}
+
+\end{document}

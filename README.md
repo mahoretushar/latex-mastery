@@ -2,11 +2,13 @@
 
 A free, self-paced course that takes you from "never used LaTeX" to being able to typeset a professional academic report, resume, or research paper — with every assignment automatically verified by GitHub Actions, and a certificate + shareable badge issued the moment you finish.
 
+Modules 1–7 build core LaTeX skills from first principles. Modules 8–12 apply those skills to real ICEM document templates — a practical/lab record, a resume, a seminar report, an IEEE conference paper, and a full project report — so you finish with a complete, reusable document toolkit, not just exercises.
+
 <!-- BADGE:START -->
 
 ![LaTeX Mastery progress](badge/status.svg)
 
-**Progress: 0 / 7 modules verified.** Keep going — your certificate and shareable badge are generated automatically the moment every assignment passes.
+**Progress: 0 / 12 modules verified.** Keep going — your certificate and shareable badge are generated automatically the moment every assignment passes.
 
 <!-- BADGE:END -->
 
@@ -19,7 +21,7 @@ Created by **Prof. Tushar Mahore**, Department of Artificial Intelligence & Data
 1. **You write LaTeX in [Overleaf](https://www.overleaf.com)** — a free, browser-based LaTeX editor. No software to install.
 2. **You submit by copying your finished `.tex` file into this repository** (in your own copy of it — see setup below) and pushing to GitHub.
 3. **GitHub Actions automatically compiles and checks your work** the moment you push — the exact same way real software teams verify code before it ships. You'll see a ✅ or ❌ on your commit within about a minute.
-4. **Once all 7 assignments pass, a Certificate of Completion and a shareable badge are generated for you automatically** and committed straight into your repository. Nobody has to grade anything by hand, and there's no waiting.
+4. **Once all 12 assignments pass, a Certificate of Completion and a shareable badge are generated for you automatically** and committed straight into your repository. Nobody has to grade anything by hand, and there's no waiting.
 
 This isn't just "learn LaTeX" — by finishing this course you will also have a real, public GitHub repository showing a working CI/CD pipeline, which is a genuinely useful thing to be able to point to on a resume or in an interview, on top of the LaTeX skill itself.
 
@@ -43,8 +45,17 @@ This isn't just "learn LaTeX" — by finishing this course you will also have a 
 | 5 | [Math & Equations](modules/05-math-and-equations/README.md) | Inline/display math, `align`, symbols, numbering | ✅ Required |
 | 6 | [References & Citations](modules/06-references-and-citations/README.md) | BibTeX, `\cite`, building a bibliography | ✅ Required |
 | 7 | [Capstone: A Professional Report](modules/07-capstone-report/README.md) | Combining everything into one real document (report or resume) | ✅ Required |
+| 8 | [Practical / Lab Record Template](modules/08-practical-record/README.md) | Using a real, subject-agnostic ICEM practical/lab record template | ✅ Required |
+| 9 | [Resume / CV Templates](modules/09-resume-cv/README.md) | 5 professional resume styles, incl. the real `moderncv` class | ✅ Required |
+| 10 | [Seminar Report Template](modules/10-seminar-report/README.md) | Multi-chapter reports, roman-then-arabic page numbering | ✅ Required |
+| 11 | [IEEE Conference Paper Template](modules/11-ieee-paper/README.md) | The real two-column `IEEEtran` format used by IEEE conferences | ✅ Required |
+| 12 | [Project Report Template](modules/12-project-report/README.md) | Full BE/mini-project report: design, implementation, testing | ✅ Required |
 
-Work through the modules in order — each one briefly builds on the last. Each module folder has a full tutorial with explained examples; each assignment folder has a starter `.tex` file with `TODO` markers showing exactly what to fill in.
+Work through the modules in order — each one briefly builds on the last. Each module folder has a full tutorial with explained examples; each assignment folder has a starter `.tex` file with `TODO` markers (Modules 1–7) or a ready-to-fill template with an "EDIT THESE" block (Modules 8–12) showing exactly what to fill in.
+
+## Templates
+
+[`templates/`](templates/) has the 9 ICEM document templates used in Modules 8–12, ready to copy into your own Overleaf project any time — a practical/lab record, a seminar report, a project report, an IEEE conference paper, and 5 resume/CV styles in [`templates/resumes/`](templates/resumes/). You don't need to wait until you reach those modules to use them.
 
 ## Submitting an assignment
 
@@ -66,7 +77,7 @@ If a check fails, click into the failed workflow run → the **"Run structural c
 
 This repo ships with a working [GitHub Actions](https://docs.github.com/actions) workflow at [`.github/workflows/verify-and-certify.yml`](.github/workflows/verify-and-certify.yml). On every push it:
 
-1. Compiles all 7 `assignments/*/solution.tex` files using [`xu-cheng/latex-action`](https://github.com/xu-cheng/latex-action) (a real TeXLive environment running inside GitHub's own servers — the same engine Overleaf itself uses under the hood).
+1. Compiles all 12 `assignments/*/solution.tex` files using [`xu-cheng/latex-action`](https://github.com/xu-cheng/latex-action) (a real TeXLive environment running inside GitHub's own servers — the same engine Overleaf itself uses under the hood).
 2. Runs [`scripts/check_assignments.py`](scripts/check_assignments.py), which inspects the LaTeX source of each assignment against a small set of required elements for that module.
 3. Runs [`scripts/generate_badge.py`](scripts/generate_badge.py) to update your progress badge, and — once everything passes — [`scripts/generate_certificate.py`](scripts/generate_certificate.py) to render your certificate (built with [Pillow](https://python-pillow.org/), no LaTeX needed for the certificate itself).
 4. Commits the generated files straight back into your repository using [`stefanzweifel/git-auto-commit-action`](https://github.com/stefanzweifel/git-auto-commit-action).

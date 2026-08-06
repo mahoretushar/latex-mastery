@@ -38,6 +38,11 @@ jobs:
             assignments/05-math-and-equations/solution.tex
             assignments/06-references-and-citations/solution.tex
             assignments/07-capstone-report/solution.tex
+            assignments/08-practical-record/solution.tex
+            assignments/09-resume-cv/solution.tex
+            assignments/10-seminar-report/solution.tex
+            assignments/11-ieee-paper/solution.tex
+            assignments/12-project-report/solution.tex
           continue_on_error: true
           work_in_root_file_dir: true
 

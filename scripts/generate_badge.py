@@ -3,19 +3,19 @@
 Generates two badge artifacts:
 
 1. badge/status.svg  -- a small shields.io-style badge embedded in the
-   README, showing live progress (e.g. "4/7 modules" or "Complete").
+   README, showing live progress (e.g. "4/12 modules" or "Complete").
    This is a plain hand-built SVG (no external network call needed at
    render time), so it always renders on GitHub regardless of any
    third-party badge service being up.
 
 2. badge/completion_badge.png -- a shareable square badge image, meant
    to be uploaded as the image for a LinkedIn "Licenses & Certifications"
-   entry once the course is complete. Only generated once all 7
+   entry once the course is complete. Only generated once all 12
    assignments pass.
 
 Usage:
-    python3 scripts/generate_badge.py --completed 5 --total 7
-    python3 scripts/generate_badge.py --completed 7 --total 7   # issues the PNG badge too
+    python3 scripts/generate_badge.py --completed 5 --total 12
+    python3 scripts/generate_badge.py --completed 12 --total 12   # issues the PNG badge too
 """
 import argparse
 import json
