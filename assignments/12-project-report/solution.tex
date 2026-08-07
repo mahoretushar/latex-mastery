@@ -15,7 +15,7 @@
 %=============================================================================
 \documentclass[12pt,a4paper]{report}
 
-\usepackage[left=1.5in, right=1in, top=1in, bottom=1in]{geometry}
+\usepackage[margin=1in]{geometry}
 \usepackage{mathptmx}
 \usepackage{graphicx}
 \graphicspath{{images/}}
@@ -26,6 +26,7 @@
 \usepackage{xcolor}
 \usepackage{listings}
 \usepackage{longtable}
+\usepackage{array}                    % centered paragraph columns (signature block)
 
 \onehalfspacing
 
@@ -51,10 +52,12 @@
 \newcommand{\StudentC}{Student Name 3 (Roll No.)}
 \newcommand{\StudentD}{Student Name 4 (Roll No.)}
 \newcommand{\AcademicYear}{2026--27}
+\newcommand{\SubmissionMonth}{Month, Year}
 \newcommand{\GuideName}{Project Guide Name}
 \newcommand{\HODName}{Dr. Manjusha Tatiya}
 
 \newcommand{\CollegeName}{Indira College of Engineering and Management, Pune}
+\newcommand{\DeptName}{Department of Artificial Intelligence \& Data Science}
 \newcommand{\BranchName}{Artificial Intelligence \& Data Science}
 \newcommand{\CollegeAffiliation}{An Autonomous Institute of Savitribai Phule Pune University}
 
@@ -62,33 +65,44 @@
 
 %=============================================================================
 %  1. TITLE PAGE
+%     LAYOUT: header pinned at the top, title block fixed just below it, and
+%     a single \vfill pushes the submission/identity block down to sit as a
+%     footer at the bottom of the page -- not scattered with equal gaps.
 %=============================================================================
 \begin{titlepage}
 \begin{center}
-    \includegraphics[width=3cm]{icem_logo.png}\\[6pt]
+{\singlespacing
     {\large \textbf{Shree Chanakya Education Society's}}\\[2pt]
-    {\Large \textbf{\CollegeName}}\\[2pt]
-    {\small \CollegeAffiliation}\\[20pt]
+    {\LARGE \textbf{\CollegeName}}\\[3pt]
+    {\small \CollegeAffiliation}\\[1pt]
+    {\small Approved by AICTE New Delhi, DTE (MS)}\\[24pt]
+    \includegraphics[width=3cm]{icem_logo.png}
+}
 
-    \rule{0.9\linewidth}{1pt}\\[10pt]
-    {\Huge \textbf{\ProjectTitle}}\\[10pt]
-    \rule{0.9\linewidth}{1pt}\\[30pt]
+\vspace{1.6cm}
+
+    \rule{0.85\linewidth}{1pt}\\[8pt]
+    {\Huge \textbf{\ProjectTitle}}\\[8pt]
+    \rule{0.85\linewidth}{1pt}
+
+\vspace{1cm}
 
     {\large A Project Report Submitted in Partial Fulfilment of the}\\
     {\large Requirements for the Degree of}\\[6pt]
     {\large \textbf{Bachelor of Technology}}\\
-    {\large in \BranchName}\\[40pt]
+    {\large in \BranchName}
 
+\vfill
     {\large \textbf{Submitted by}}\\[6pt]
-    {\large \StudentA \\ \StudentB \\ \StudentC \\ \StudentD}\\[30pt]
-
+    {\large \StudentA \\ \StudentB \\ \StudentC \\ \StudentD}\\[14pt]
     {\large \textbf{Under the Guidance of}}\\[4pt]
-    {\large \GuideName}\\[40pt]
+    {\large \GuideName}
 
-    \vfill
-    {\large \BranchName}\\
-    {\large \CollegeName}\\
-    {\large Academic Year: \AcademicYear}
+\vspace{0.5cm}
+    {\large \DeptName}\\[4pt]
+    {\large \CollegeName}\\[4pt]
+    {\large Academic Year: \AcademicYear}\\[4pt]
+    {\large \SubmissionMonth}
 \end{center}
 \end{titlepage}
 
@@ -98,12 +112,6 @@
 %  2. CERTIFICATE
 %=============================================================================
 \chapter*{Certificate}
-\begin{center}
-    \includegraphics[width=2.4cm]{icem_logo.png}\\[4pt]
-    {\large \textbf{\CollegeName}}\\[2pt]
-    {\small \CollegeAffiliation}\\[10pt]
-    \rule{\linewidth}{0.8pt}
-\end{center}
 
 \vspace{14pt}
 \noindent
@@ -121,7 +129,7 @@ fulfilment of the requirements for the degree of Bachelor of Technology in
 
 \vspace{50pt}
 \begin{center}
-\begin{tabular}{p{5cm} p{5cm}}
+\begin{tabular}{>{\centering\arraybackslash}p{5cm} >{\centering\arraybackslash}p{5cm}}
 \hrulefill & \hrulefill \\
 \GuideName & \HODName \\
 Project Guide & Head of Department \\

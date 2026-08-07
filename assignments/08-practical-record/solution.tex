@@ -26,11 +26,9 @@
 \documentclass[12pt,a4paper]{article}
 
 % ---------------------------------------------------------------------------
-% PAGE GEOMETRY -- left margin is wider on purpose (room for spiral/staple
-% binding), right margin is narrower. Change these four numbers if your
-% institute's binding convention is different.
+% PAGE GEOMETRY -- uniform 1in on all sides.
 % ---------------------------------------------------------------------------
-\usepackage[left=1.5in, right=0.5in, top=1in, bottom=1in]{geometry}
+\usepackage[margin=1in]{geometry}
 
 % ---------------------------------------------------------------------------
 % FONT -- Times New Roman itself is a Microsoft font and is not available on
@@ -80,11 +78,12 @@
 \newcommand{\StudentPRN}{PRN No.}
 \newcommand{\StudentClass}{Class / Division}
 \newcommand{\AcademicYear}{2026--27}
+\newcommand{\SubmissionMonth}{Month, Year}
 \newcommand{\TeacherName}{Subject Teacher Name}
 \newcommand{\HODName}{Dr. Manjusha Tatiya}
 
 \newcommand{\CollegeName}{Indira College of Engineering and Management, Pune}
-\newcommand{\DeptName}{Dept.\ of Artificial Intelligence \& Data Science}
+\newcommand{\DeptName}{Department of Artificial Intelligence \& Data Science}
 \newcommand{\CollegeAffiliation}{An Autonomous Institute of Savitribai Phule Pune University}
 
 % This value drives the header on the right -- change it right before each
@@ -155,24 +154,31 @@
 %=============================================================================
 \thispagestyle{blank}
 \begin{center}
-    \includegraphics[width=3.2cm]{icem_logo.png}\\[4pt]
     {\large \textbf{Shree Chanakya Education Society's}}\\[2pt]
-    {\Large \textbf{\CollegeName}}\\[2pt]
-    {\small \CollegeAffiliation}\\[2pt]
-    {\small Approved by AICTE New Delhi, DTE (MS)}\\[10pt]
-    \rule{\linewidth}{1.2pt}\\[18pt]
+    {\LARGE \textbf{\CollegeName}}\\[3pt]
+    {\small \CollegeAffiliation}\\[1pt]
+    {\small Approved by AICTE New Delhi, DTE (MS)}\\[24pt]
+    \includegraphics[width=3cm]{icem_logo.png}
 
-    {\Huge \textbf{PRACTICAL RECORD}}\\[10pt]
-    {\Large \SubjectName\ (\SubjectCode)}\\[40pt]
+\vspace{1.6cm}
 
-    {\large \DeptName}\\[6pt]
-    {\large Academic Year: \AcademicYear}\\[50pt]
+    \rule{0.85\linewidth}{1pt}\\[8pt]
+    {\Huge \textbf{PRACTICAL RECORD}}\\[6pt]
+    {\Large \SubjectName\ (\SubjectCode)}\\[8pt]
+    \rule{0.85\linewidth}{1pt}
 
+\vspace{1cm}
+
+    {\large \DeptName}\\[4pt]
+    {\large Academic Year: \AcademicYear}\\[4pt]
+    {\large \SubmissionMonth}
+
+\vfill
     \begin{tabular}{ll}
         \textbf{Name of Student} & : \StudentName \\[6pt]
         \textbf{Roll No.}        & : \StudentRoll \\[6pt]
         \textbf{PRN No.}         & : \StudentPRN \\[6pt]
-        \textbf{Class / Division}& : \StudentClass \\[6pt]
+        \textbf{Class / Division}& : \StudentClass \\
     \end{tabular}
 \end{center}
 \newpage
@@ -182,11 +188,6 @@
 %=============================================================================
 \thispagestyle{blank}
 \begin{center}
-    \includegraphics[width=2.4cm]{icem_logo.png}\\[4pt]
-    {\normalsize \textbf{Shree Chanakya Education Society's}}\\[1pt]
-    {\large \textbf{\CollegeName}}\\[1pt]
-    {\footnotesize \CollegeAffiliation}\\[8pt]
-    \rule{\linewidth}{1pt}\\[4pt]
     {\Large \textbf{CERTIFICATE}}
 \end{center}
 
@@ -201,7 +202,7 @@ University.
 
 \vspace{60pt}
 \begin{center}
-\begin{tabular}{p{4.5cm} p{4.5cm}}
+\begin{tabular}{>{\centering\arraybackslash}p{4.5cm} >{\centering\arraybackslash}p{4.5cm}}
 \hrulefill & \hrulefill \\
 \TeacherName & \HODName \\
 Subject Teacher & Head of Department \\

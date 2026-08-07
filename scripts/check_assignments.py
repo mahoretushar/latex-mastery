@@ -106,10 +106,23 @@ RULES = {
     ],
 }
 
-# Placeholder text that ships in the blank scaffolds -- if this is still
-# present, the student hasn't started, which we treat as "not attempted"
-# rather than "failed" for friendlier messaging.
-PLACEHOLDER_MARKER = "% TODO(student):"
+# Every module 1-7 scaffold uses "TODO" (in "% TODO(student):" comments,
+# or -- for module 7's capstone skeleton -- inline in placeholder titles,
+# section headings, and table/figure captions) to mark what the student
+# must replace. Modules 8-12 use the ICEM templates' own "EDIT THESE" block
+# and default placeholder values instead, and never contain the word TODO
+# at all, so this check is a no-op for them and doesn't false-positive.
+#
+# NOTE: this used to be a narrower check (exact "% TODO(student):" marker
+# AND file under 40 lines) that missed module 7's capstone scaffold, whose
+# TODOs are inline rather than comment-only and whose skeleton is long
+# enough (67 lines) to clear the old length threshold. That scaffold
+# already contains every structural element the RULES below look for
+# (\tableofcontents, 3 sections, a table, a figure, and even a literal
+# \cite{overleaf2026} in its own instructions), so an entirely untouched
+# submission passed every check. Matching on the word TODO anywhere in the
+# source closes that gap for every module at once.
+PLACEHOLDER_WORD = "TODO"
 
 
 def check_one(module_name: str) -> tuple[bool, list[str]]:
@@ -129,8 +142,12 @@ def check_one(module_name: str) -> tuple[bool, list[str]]:
         )
         return False, messages
 
-    if PLACEHOLDER_MARKER in source and source.count("\n") < 40:
-        messages.append("Looks unattempted (still contains the starter TODO marker and is very short).")
+    todo_count = source.count(PLACEHOLDER_WORD)
+    if todo_count > 0:
+        messages.append(
+            f"Still contains {todo_count} 'TODO' placeholder(s) in the source -- "
+            "replace every one with your own real content before this will pass."
+        )
         return False, messages
 
     ok = True
